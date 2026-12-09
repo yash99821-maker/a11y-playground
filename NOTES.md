@@ -12,13 +12,12 @@
 - `npm run typecheck` passes with no errors.
 
 ## What shadcn handles that I missed
-shadcn's dialog and tabs are wrappers around Radix UI primitives. Gaps in my version:
-1. **Background stays reachable for screen readers.** My modal relies on `aria-modal` only. Radix hides the rest of the page from assistive tech while the dialog is open.
-2. **Focus trap is hand-written.** Mine only looks at a fixed list of selectors. Radix uses a dedicated focus scope.
-3. **Scroll lock.** Mine only sets `overflow: hidden`, which can cause layout shift. Radix compensates for the scrollbar.
-4. **Title and description wiring.** I wire `aria-labelledby` but no `aria-describedby`. shadcn has separate `DialogTitle` and `DialogDescription` parts.
-5. **Tabs:** mine lacks vertical orientation, RTL direction and manual activation mode. Radix Tabs supports `orientation`, `dir` and `activationMode`.
-6. **Animations:** shadcn adds enter/exit animation via `data-[state=...]` classes. Mine mounts and unmounts instantly.
+shadcn's `dialog.tsx` and `tabs.tsx` wrap a headless library (`@base-ui/react`) and only add styling and structure. Gaps in my version:
+1. **Title and description parts.** shadcn exports `DialogTitle` and `DialogDescription` as separate components. I wire `aria-labelledby` by hand and have no `aria-describedby` at all.
+2. **Behaviour is delegated to a library.** `dialog.tsx` has no focus-trap or Escape code, it imports it from `@base-ui/react/dialog`. I wrote my own Tab trap and focus return in about 30 lines, and did not handle things like clicks outside or elements added later.
+3. **Enter/exit animation.** shadcn uses `data-open:animate-in` and `data-closed:animate-out` classes. My modal appears and disappears instantly.
+4. **Composable layout parts.** `DialogHeader`, `DialogFooter` and a `showCloseButton` prop make the dialog reusable. Mine is one fixed component.
+5. **Tabs:** (open `src/components/ui/tabs.tsx` and write 1-2 lines on what you see, for example orientation variants.)
 
 ## One gap I noticed myself
-shadcn's dialog has a built-in close button with a hidden "Close" label using the `sr-only` class, so screen readers announce it. My modal only has a visible "Close" text button.
+shadcn's dialog has a built-in close button with an icon and a hidden "Close" label using the `sr-only` class, so screen readers announce it. My modal only has a visible "Close" text button.
