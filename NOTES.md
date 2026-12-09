@@ -17,7 +17,7 @@ shadcn's `dialog.tsx` and `tabs.tsx` wrap a headless library (`@base-ui/react`) 
 2. **Behaviour is delegated to a library.** `dialog.tsx` has no focus-trap or Escape code, it imports it from `@base-ui/react/dialog`. I wrote my own Tab trap and focus return in about 30 lines using a keydown handler, and I rely on `aria-modal` to hide the rest of the page instead of making it inert.
 3. **Enter/exit animation.** shadcn uses `data-open:animate-in` and `data-closed:animate-out` classes. My modal appears and disappears instantly.
 4. **Composable layout parts.** `DialogHeader`, `DialogFooter` and a `showCloseButton` prop make the dialog reusable. Mine is one fixed component.
-5. **Tabs are split into parts.** shadcn's `tabs.tsx` also wraps the headless library and exports `Tabs`, `TabsList`, `TabsTrigger` and `TabsContent` as separate components. My version is one `Tabs` component that takes an array of tabs.
+5. **Tabs are split into parts, with orientation and variants.** shadcn's `tabs.tsx` wraps `@base-ui/react/tabs` and exports `Tabs`, `TabsList`, `TabsTrigger` and `TabsContent` as separate components. `Tabs` takes an `orientation` prop (horizontal or vertical) and `TabsList` has a `variant` (default or line) built with `cva`. My version is one `Tabs` component that takes an array of tabs, only works horizontally, and has no variants.
 
 ## One gap I noticed myself
 shadcn's dialog has a built-in close button with an icon and a hidden "Close" label using the `sr-only` class, so screen readers announce it. My modal only has a visible "Close" text button.
